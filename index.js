@@ -50,7 +50,7 @@ document.addEventListener("alpine:init", () => {
         if (!response.ok) throw new Error(`Battle data request failed: ${response.status}`);
         const data = await response.json();
         this.stats = data.stats;
-        this.teams = data.teams.slice(0, 4);
+        this.teams = data.teams.slice(0, 5);
         const thumbnail = data.teams[1]?.thumbnail ?? data.teams[1]?.image;
         this.availableTeams = data.teams
           .slice(1, 8)

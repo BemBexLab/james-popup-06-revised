@@ -233,64 +233,83 @@
 
       <section
         data-ui="matchup"
-        class="mt-[clamp(34px,2.35vw,45px)] grid translate-x-[-2px] grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)_40px_minmax(0,1fr)_40px_minmax(0,1fr)] items-center max-[768px]:mt-6 max-[768px]:translate-x-0 max-[768px]:grid-cols-1 max-[768px]:gap-4"
+        class="mt-[clamp(34px,2.35vw,45px)] max-[768px]:mt-6"
         aria-label="Competing dance teams"
       >
-        <template x-for="(team, index) in teams" :key="team.id">
-          <div data-ui="team-entry" class="contents">
-            <article
-              data-ui="team-card"
-              class="relative h-[166px] min-w-0 border border-[#e8e7eb] bg-[#f6f7f9] p-[5px] max-[768px]:h-[166px]"
-            >
-              <div
-                data-ui="team-photo"
-                class="image-frame relative w-full aspect-[626/216] overflow-hidden"
-                data-state="loading"
-              >
-                <img
-                  x-image="team.image"
-                  :alt="team.imageAlt"
-                  class="block h-full w-full object-cover"
-                />
-                <span class="absolute right-[5px] top-[5px] inline-flex h-[17px] items-center gap-[2px] rounded-[3px] bg-white px-[4px] text-[7px] leading-none text-[#e6b900]">
-                  <svg class="h-[8px] w-[8px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 4-4 3 2 5-6m-4 0h4v4" /></svg>
-                  <span x-text="'C-Index: ' + team.creativeIndex"></span>
-                </span>
-              </div>
-              <div class="mt-[8px] flex h-[39px] min-w-0 items-center gap-[10px]">
-                <div class="image-frame h-[34px] w-[25px] shrink-0" data-state="loading">
-                  <img x-image="team.avatar" :alt="team.creator + ' portrait'" class="block h-full w-full object-cover" />
-                </div>
-                <div class="min-w-0">
-                  <h2 class="truncate text-[11px] leading-[14px] font-bold tracking-[-0.35px]" x-text="team.title"></h2>
-                  <p class="mt-[2px] truncate text-[10px] leading-[13px] tracking-[-0.3px] text-[#777]" x-text="team.description"></p>
-                </div>
-              </div>
-              <div class="mt-[2px] flex h-[27px] min-w-0 items-center gap-[5px]">
-                <div class="mr-auto min-w-0">
-                  <h3 class="truncate text-[11px] leading-[14px] font-bold tracking-[-0.3px]" x-text="team.creator"></h3>
-                  <p class="truncate text-[9px] leading-[11px] tracking-[-0.25px] text-[#777]" x-text="team.subscribers"></p>
-                </div>
-                <button data-ui="subscribe" type="button" class="flex h-[21px] min-w-[64px] shrink-0 items-center justify-center gap-[3px] border border-[#e3e4e8] bg-transparent px-[3px] text-[8px] leading-[11px] font-semibold whitespace-nowrap hover:bg-[#fff3bb] aria-pressed:bg-[#fff3bb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a78200]" :aria-pressed="Boolean(subscriptions[team.id])" @click="toggleSubscription(team.id, $el)">
-                  <span class="relative grid h-[9px] w-[8px] shrink-0 place-items-center" aria-hidden="true">
-                    <img src="assets/Vector.svg" alt="" class="h-[8px] w-[7px]" :style="{ opacity: subscriptions[team.id] ? 0 : 1 }" />
-                    <svg class="absolute inset-0 h-[9px] w-[8px]" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="subscribe-check" pathLength="1" d="m2 6 2.5 2.5L10 3" /></svg>
+        <div data-ui="team-row top" class="grid grid-cols-[minmax(0,1fr)_51px_minmax(0,1fr)_51px_minmax(0,1fr)] items-center max-[768px]:grid-cols-1 max-[768px]:gap-4">
+          <template x-for="(team, index) in teams.slice(0, 3)" :key="'top-' + team.id">
+            <div data-ui="team-entry" class="contents">
+              <article data-ui="team-card" class="relative h-[222px] min-w-0 border border-[#e8e7eb] bg-[#f6f7f9] p-[6px] max-[768px]:h-auto">
+                <div class="image-frame relative aspect-[626/216] w-full overflow-hidden" data-state="loading">
+                  <img x-image="team.image" :alt="team.imageAlt" class="block h-full w-full object-cover" />
+                  <span class="absolute right-[5px] top-[5px] inline-flex h-[16px] items-center gap-[2px] rounded-[3px] bg-white px-[4px] text-[7px] leading-none text-[#e6b900]">
+                    <svg class="h-[8px] w-[8px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 4-4 3 2 5-6m-4 0h4v4" /></svg>
+                    <span x-text="'C-Index: ' + team.creativeIndex"></span>
                   </span>
-                  <span x-text="subscriptions[team.id] ? 'Subscribed' : 'Subscribe'"></span>
-                </button>
-                <span class="flex h-[22px] w-[17px] shrink-0 items-center justify-end border-l border-[#e2e3e6] pr-[3px] text-[10px] font-bold" :aria-label="team.memberCount + ' team members'" x-text="team.memberCount"></span>
-              </div>
-            </article>
-            <div
-              data-ui="versus"
-              class="grid h-[20px] w-[20px] place-items-center justify-self-center bg-[#FFD334] text-[10px] font-bold max-[768px]:h-8 max-[768px]:w-8 max-[768px]:text-xs"
-              x-show="index < teams.length - 1"
-              aria-label="versus"
-            >
-              VS
+                </div>
+                <div class="mt-[16px] flex h-[34px] min-w-0 items-center gap-[16px]">
+                  <div class="image-frame h-[34px] w-[34px] shrink-0" data-state="loading"><img x-image="team.avatar" :alt="team.creator + ' portrait'" class="block h-full w-full object-cover" /></div>
+                  <div class="min-w-0">
+                    <h2 class="truncate text-[14px] leading-[18px] font-bold tracking-[-0.45px]" x-text="team.title"></h2>
+                    <p class="mt-[3px] truncate text-[13px] leading-[17px] tracking-[-0.35px] text-[#777]" x-text="team.description"></p>
+                  </div>
+                </div>
+                <div class="mt-[29px] flex h-[32px] min-w-0 items-center gap-[10px]">
+                  <div class="mr-auto min-w-0">
+                    <h3 class="truncate text-[14px] leading-[18px] font-bold tracking-[-0.4px]" x-text="team.creator"></h3>
+                    <p class="truncate text-[12px] leading-[16px] tracking-[-0.3px] text-[#777]" x-text="team.subscribers"></p>
+                  </div>
+                  <button data-ui="subscribe" type="button" class="flex h-[24px] min-w-[78px] shrink-0 items-center justify-center gap-[5px] border border-[#e3e4e8] bg-transparent px-[5px] text-[12px] leading-[16px] font-semibold whitespace-nowrap hover:bg-[#fff3bb] aria-pressed:bg-[#fff3bb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a78200]" :aria-pressed="Boolean(subscriptions[team.id])" @click="toggleSubscription(team.id, $el)">
+                    <span class="relative grid h-[10px] w-[9px] shrink-0 place-items-center" aria-hidden="true">
+                      <img src="assets/Vector.svg" alt="" class="h-[9px] w-[8px]" :style="{ opacity: subscriptions[team.id] ? 0 : 1 }" />
+                      <svg class="absolute inset-0 h-[10px] w-[9px]" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="subscribe-check" pathLength="1" d="m2 6 2.5 2.5L10 3" /></svg>
+                    </span>
+                    <span x-text="subscriptions[team.id] ? 'Subscribed' : 'Subscribe'"></span>
+                  </button>
+                  <span class="flex h-[30px] w-[22px] shrink-0 items-center justify-end border-l border-[#e2e3e6] pr-[4px] text-[13px] font-bold" :aria-label="team.memberCount + ' team members'" x-text="team.memberCount"></span>
+                </div>
+              </article>
+              <div data-ui="versus" class="grid h-[28px] w-[28px] place-items-center justify-self-center rounded-[4px] bg-[#FFD334] text-[12px] font-bold max-[768px]:h-8 max-[768px]:w-8" x-show="index < 2" aria-label="versus">VS</div>
             </div>
-          </div>
-        </template>
+          </template>
+        </div>
+        <div data-ui="team-row bottom" class="mx-auto mt-[28px] grid w-[65%] grid-cols-[minmax(0,1fr)_51px_minmax(0,1fr)] items-center max-[768px]:mt-4 max-[768px]:w-full max-[768px]:grid-cols-1 max-[768px]:gap-4">
+          <template x-for="(team, index) in teams.slice(3, 5)" :key="'bottom-' + team.id">
+            <div data-ui="team-entry" class="contents">
+              <article data-ui="team-card" class="relative h-[222px] min-w-0 border border-[#e8e7eb] bg-[#f6f7f9] p-[6px] max-[768px]:h-auto">
+                <div class="image-frame relative aspect-[626/216] w-full overflow-hidden" data-state="loading">
+                  <img x-image="team.image" :alt="team.imageAlt" class="block h-full w-full object-cover" />
+                  <span class="absolute right-[5px] top-[5px] inline-flex h-[16px] items-center gap-[2px] rounded-[3px] bg-white px-[4px] text-[7px] leading-none text-[#e6b900]">
+                    <svg class="h-[8px] w-[8px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 4-4 3 2 5-6m-4 0h4v4" /></svg>
+                    <span x-text="'C-Index: ' + team.creativeIndex"></span>
+                  </span>
+                </div>
+                <div class="mt-[16px] flex h-[34px] min-w-0 items-center gap-[16px]">
+                  <div class="image-frame h-[34px] w-[34px] shrink-0" data-state="loading"><img x-image="team.avatar" :alt="team.creator + ' portrait'" class="block h-full w-full object-cover" /></div>
+                  <div class="min-w-0">
+                    <h2 class="truncate text-[14px] leading-[18px] font-bold tracking-[-0.45px]" x-text="team.title"></h2>
+                    <p class="mt-[3px] truncate text-[13px] leading-[17px] tracking-[-0.35px] text-[#777]" x-text="team.description"></p>
+                  </div>
+                </div>
+                <div class="mt-[29px] flex h-[32px] min-w-0 items-center gap-[10px]">
+                  <div class="mr-auto min-w-0">
+                    <h3 class="truncate text-[14px] leading-[18px] font-bold tracking-[-0.4px]" x-text="team.creator"></h3>
+                    <p class="truncate text-[12px] leading-[16px] tracking-[-0.3px] text-[#777]" x-text="team.subscribers"></p>
+                  </div>
+                  <button data-ui="subscribe" type="button" class="flex h-[24px] min-w-[78px] shrink-0 items-center justify-center gap-[5px] border border-[#e3e4e8] bg-transparent px-[5px] text-[12px] leading-[16px] font-semibold whitespace-nowrap hover:bg-[#fff3bb] aria-pressed:bg-[#fff3bb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a78200]" :aria-pressed="Boolean(subscriptions[team.id])" @click="toggleSubscription(team.id, $el)">
+                    <span class="relative grid h-[10px] w-[9px] shrink-0 place-items-center" aria-hidden="true">
+                      <img src="assets/Vector.svg" alt="" class="h-[9px] w-[8px]" :style="{ opacity: subscriptions[team.id] ? 0 : 1 }" />
+                      <svg class="absolute inset-0 h-[10px] w-[9px]" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="subscribe-check" pathLength="1" d="m2 6 2.5 2.5L10 3" /></svg>
+                    </span>
+                    <span x-text="subscriptions[team.id] ? 'Subscribed' : 'Subscribe'"></span>
+                  </button>
+                  <span class="flex h-[30px] w-[22px] shrink-0 items-center justify-end border-l border-[#e2e3e6] pr-[4px] text-[13px] font-bold" :aria-label="team.memberCount + ' team members'" x-text="team.memberCount"></span>
+                </div>
+              </article>
+              <div data-ui="versus" class="grid h-[28px] w-[28px] place-items-center justify-self-center rounded-[4px] bg-[#FFD334] text-[12px] font-bold max-[768px]:h-8 max-[768px]:w-8" x-show="index === 0" aria-label="versus">VS</div>
+            </div>
+          </template>
+        </div>
       </section>
 
       <button
