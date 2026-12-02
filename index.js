@@ -1,3 +1,59 @@
+const popupDismissalKey = "james-popup-06-revised:dismissed-day";
+
+function localDayKey() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function initializePopupControls() {
+  const checkbox = document.querySelector('[data-ui="hide-popup-today"]');
+  const closeButton = document.querySelector('[data-ui="close-popup"]');
+  if (!checkbox || !closeButton) return;
+
+  const today = localDayKey();
+  try {
+    if (localStorage.getItem(popupDismissalKey) === today) {
+      checkbox.checked = true;
+      document.body.hidden = true;
+      return;
+    }
+    localStorage.removeItem(popupDismissalKey);
+  } catch {
+    // The controls still work for this page if browser storage is unavailable.
+  }
+
+  checkbox.addEventListener("change", () => {
+    try {
+      if (checkbox.checked) {
+        localStorage.setItem(popupDismissalKey, localDayKey());
+      } else {
+        localStorage.removeItem(popupDismissalKey);
+      }
+    } catch {
+      // Keep the checkbox usable even when browser storage is unavailable.
+    }
+  });
+
+  closeButton.addEventListener("click", () => {
+    if (checkbox.checked) {
+      try {
+        localStorage.setItem(popupDismissalKey, localDayKey());
+      } catch {
+        // Closing the current popup does not depend on browser storage.
+      }
+    }
+    document.body.hidden = true;
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePopupControls, { once: true });
+} else {
+  initializePopupControls();
+}
+
 document.addEventListener("alpine:init", () => {
   Alpine.directive("image", (element, { expression }, { evaluateLater, effect, cleanup }) => {
     const readSource = evaluateLater(expression);
